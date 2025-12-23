@@ -1,0 +1,51 @@
+﻿@model RestorantMenu.Models.Kategori
+@{
+    ViewData["Title"] = "Kategori Düzenle";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        <h2 class="card-title text-center mb-4">
+            <i class="bi bi-pencil-square me-2"></i> Kategori Düzenle
+        </h2>
+        <hr>
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label fw-bold"></label>
+                <input asp-for="Ad" class="form-control form-control-lg" placeholder="Kategori Adı" />
+                <span asp-validation-for="Ad" class="text-danger mt-1 d-block"></span>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ResimYolu))
+            {
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Mevcut Resim:</label><br />
+                    <img src="@Model.ResimYolu" alt="Kategori Görseli" class="img-fluid rounded shadow-sm mt-2" style="max-width: 250px; height: auto;" />
+                </div>
+            }
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Yeni Görsel Yükle (İsteğe Bağlı)</label>
+                <input type="file" name="ResimDosyasi" class="form-control" />
+                <small class="form-text text-muted mt-1">Sadece .jpg, .jpeg, .png formatları desteklenir.</small>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button type="submit" class="btn btn-success btn-lg px-4">
+                    <i class="bi bi-check-circle-fill me-2"></i> Kaydet
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg px-4">
+                    <i class="bi bi-arrow-left-circle-fill me-2"></i> Geri
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

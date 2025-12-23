@@ -1,0 +1,27 @@
+﻿@model RestorantMenu.Models.Kategori
+@{
+    ViewData["Title"] = "Kategori Sil";
+}
+
+<h2>Kategori Sil</h2>
+
+<div class="alert alert-warning">
+    <strong>Uyarı:</strong> Bu kategoriyi silmek üzeresiniz. Devam etmek istiyor musunuz?
+</div>
+
+<div class="mb-3">
+    <strong>Ad:</strong> @Model.Ad
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ResimYolu))
+{
+    <div class="mb-3">
+        <strong>Resim:</strong><br />
+        <img src="@Model.ResimYolu" alt="@Model.Ad" width="200" />
+    </div>
+}
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

@@ -1,0 +1,323 @@
+﻿@model RestorantMenu.Models.AltKategori
+
+@{
+    ViewData["Title"] = "Alt Kategori Sil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-action="Index" class="text-decoration-none">
+                    <i class="fas fa-layer-group me-1"></i>Alt Kategoriler
+                </a>
+            </li>
+            <li class="breadcrumb-item active text-danger">Sil: @Model.Ad</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <div class="bg-danger bg-opacity-10 rounded-circle p-3 me-3">
+                    <i class="fas fa-exclamation-triangle fa-2x text-danger"></i>
+                </div>
+                <div>
+                    <h2 class="mb-1 text-dark fw-bold">
+                        Alt Kategori Silme Onayı
+                    </h2>
+                    <p class="text-muted mb-0">Bu işlem geri alınamaz. Dikkatli olun!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warning Alert -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-danger border-0 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-shield-alt fa-2x text-danger me-3"></i>
+                    <div>
+                        <h5 class="alert-heading mb-2">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Dikkat: Bu Alt Kategoriyi Silmek Üzeresiniz
+                        </h5>
+                        <p class="mb-2">
+                            <strong>"@Model.Ad"</strong> alt kategorisini silmek istediğinizden emin misiniz?
+                        </p>
+                        <p class="mb-0 small">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Bu alt kategoriye bağlı ürünler varsa önce onları başka kategorilere taşımanız gerekebilir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alt Kategori Detayları -->
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-0">
+                    <h5 class="mb-0 text-dark">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>
+                        Silinecek Alt Kategori Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="row g-0">
+                        <!-- Resim Bölümü -->
+                        <div class="col-md-4">
+                            <div class="p-4 text-center bg-light h-100 d-flex align-items-center justify-content-center">
+                                @if (!string.IsNullOrEmpty(Model.ResimYolu))
+                                {
+                                    <img src="@Model.ResimYolu" alt="@Model.Ad"
+                                         class="img-fluid rounded shadow-sm"
+                                         style="max-height: 200px; max-width: 100%;">
+                                }
+                                else
+                                {
+                                    <div class="text-center">
+                                        <i class="fas fa-image fa-4x text-muted mb-3"></i>
+                                        <p class="text-muted mb-0">Resim Yok</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Bilgiler Bölümü -->
+                        <div class="col-md-8">
+                            <div class="p-4">
+                                <div class="row">
+                                    <div class="col-sm-6 mb-3">
+                                        <label class="form-label small text-muted fw-semibold">Alt Kategori ID</label>
+                                        <div class="bg-light p-2 rounded">
+                                            <span class="badge bg-primary">@Html.DisplayFor(model => model.Id)</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 mb-3">
+                                        <label class="form-label small text-muted fw-semibold">Alt Kategori Adı</label>
+                                        <div class="bg-light p-2 rounded">
+                                            <strong class="text-dark">@Html.DisplayFor(model => model.Ad)</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <label class="form-label small text-muted fw-semibold">Ana Kategori</label>
+                                        <div class="bg-light p-2 rounded">
+                                            <span class="badge bg-success bg-opacity-75 text-success px-3 py-2">
+                                                <i class="fas fa-folder me-1"></i>
+                                                @Html.DisplayFor(model => model.Kategori.Ad)
+                                            </span>
+                                        </div>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(Model.ResimYolu))
+                                    {
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label small text-muted fw-semibold">Resim Yolu</label>
+                                            <div class="bg-light p-2 rounded">
+                                                <small class="text-muted font-monospace">@Model.ResimYolu</small>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etkilenecek Ürünler Uyarısı -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-warning bg-opacity-10 border-warning">
+                    <h6 class="mb-0 text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Önemli Uyarı - Bağlı Ürünler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-lightbulb fa-2x text-warning me-3 mt-1"></i>
+                        <div>
+                            <h6 class="text-dark mb-2">Bu alt kategoriye bağlı ürünler etkilenecek</h6>
+                            <p class="text-muted mb-3">
+                                Alt kategoriyi sildiğinizde, bu kategoriye bağlı tüm ürünler etkilenecektir.
+                                Silme işleminden önce aşağıdaki adımları izlemenizi öneririz:
+                            </p>
+                            <ul class="list-unstyled text-muted">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Bu kategorideki ürünleri başka kategorilere taşıyın
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Kategori resimlerini yedekleyin (gerekirse)
+                                </li>
+                                <li class="mb-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Silme işlemini onaylayın
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onay Formu -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-body p-4">
+                    <form asp-action="Delete" method="post" id="deleteForm">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.Id)
+
+                        <!-- Onay Checkbox -->
+                        <div class="mb-4">
+                            <div class="form-check form-check-lg">
+                                <input class="form-check-input" type="checkbox" id="confirmDelete" required>
+                                <label class="form-check-label fw-semibold text-dark" for="confirmDelete">
+                                    Bu alt kategoriyi silmek istediğimi ve bu işlemin geri alınamayacağını anlıyorum
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Form Buttons -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                İptal Et - Geri Dön
+                            </a>
+                            <div>
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-lg px-4 me-2">
+                                    <i class="fas fa-edit me-2"></i>
+                                    Düzenle
+                                </a>
+                                <button type="submit" class="btn btn-danger btn-lg px-4" id="deleteBtn" disabled>
+                                    <i class="fas fa-trash me-2"></i>
+                                    <span id="deleteBtnText">Alt Kategoriyi Sil</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Onay checkbox'ı kontrol et
+        const confirmCheckbox = document.getElementById('confirmDelete');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const deleteBtnText = document.getElementById('deleteBtnText');
+
+        confirmCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                deleteBtn.disabled = false;
+                deleteBtn.classList.remove('btn-danger');
+                deleteBtn.classList.add('btn-outline-danger');
+            } else {
+                deleteBtn.disabled = true;
+                deleteBtn.classList.remove('btn-outline-danger');
+                deleteBtn.classList.add('btn-danger');
+            }
+        });
+
+        // Form submit ile double confirmation
+        document.getElementById('deleteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // İkinci onay
+            const result = confirm('SON UYARI: "@Model.Ad" alt kategorisini kalıcı olarak silmek istediğinizden emin misiniz?\n\nBu işlem GERİ ALINMAZ!');
+
+            if (result) {
+                // Loading state
+                deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Siliniyor...';
+                deleteBtn.disabled = true;
+
+                // Form'u submit et
+                this.submit();
+            }
+        });
+
+        // Sayfa yüklendiğinde uyarı
+        window.addEventListener('load', function() {
+            // 3 saniye sonra dikkat çeken animasyon
+            setTimeout(function() {
+                const warningAlert = document.querySelector('.alert-danger');
+                if (warningAlert) {
+                    warningAlert.style.animation = 'pulse 2s infinite';
+                }
+            }, 3000);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // ESC tuşu ile iptal
+            if (e.key === 'Escape') {
+                window.location.href = '@Url.Action("Index")';
+            }
+        });
+    </script>
+}
+
+<style>
+    @@keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+        }
+    }
+
+    .card {
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+    .form-check-input:checked {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .form-check-input:focus {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    }
+
+    .btn-danger:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .breadcrumb-item a:hover {
+        color: #dc3545 !important;
+    }
+
+    .alert-danger {
+        border-left: 4px solid #dc3545;
+    }
+
+    .font-monospace {
+        font-family: 'Courier New', monospace;
+        font-size: 0.875rem;
+    }
+
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+</style>

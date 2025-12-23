@@ -1,0 +1,194 @@
+﻿@model IEnumerable<RestorantMenu.Models.AltKategori>
+
+@{
+    ViewData["Title"] = "Alt Kategoriler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1 text-dark fw-bold">
+                        <i class="fas fa-layer-group text-primary me-2"></i>
+                        Alt Kategoriler
+                    </h2>
+                    <p class="text-muted mb-0">Menü alt kategorilerini yönetin</p>
+                </div>
+                <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="fas fa-plus me-2"></i>
+                    Yeni Alt Kategori
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 bg-gradient-primary text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">@Model.Count()</h3>
+                            <p class="mb-0 opacity-75">Toplam Alt Kategori</p>
+                        </div>
+                        <i class="fas fa-layer-group fa-2x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom-0 py-3">
+            <h5 class="mb-0 text-dark">
+                <i class="fas fa-list me-2 text-primary"></i>
+                Alt Kategori Listesi
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="border-0 px-4 py-3 text-muted fw-semibold">
+                                    <i class="fas fa-image me-2"></i>Resim
+                                </th>
+                                <th class="border-0 py-3 text-muted fw-semibold">
+                                    <i class="fas fa-tag me-2"></i>Alt Kategori Adı
+                                </th>
+                                <th class="border-0 py-3 text-muted fw-semibold">
+                                    <i class="fas fa-folder me-2"></i>Ana Kategori
+                                </th>
+                                <th class="border-0 py-3 text-center text-muted fw-semibold">
+                                    <i class="fas fa-cogs me-2"></i>İşlemler
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="border-bottom">
+                                    <td class="px-4 py-3 align-middle">
+                                        @if (!string.IsNullOrEmpty(item.ResimYolu))
+                                        {
+                                            <img src="@item.ResimYolu" alt="@item.Ad"
+                                                 class="rounded-circle shadow-sm"
+                                                 style="width: 50px; height: 50px; object-fit: cover;">
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                                                 style="width: 50px; height: 50px;">
+                                                <i class="fas fa-image text-muted"></i>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td class="py-3 align-middle">
+                                        <div class="d-flex align-items-center">
+                                            <div>
+                                                <h6 class="mb-0 text-dark fw-semibold">@Html.DisplayFor(modelItem => item.Ad)</h6>
+                                                <small class="text-muted">ID: @item.Id</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 align-middle">
+                                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">
+                                            <i class="fas fa-folder me-1"></i>
+                                            @Html.DisplayFor(modelItem => item.Kategori.Ad)
+                                        </span>
+                                    </td>
+                                    <td class="py-3 align-middle text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Edit" asp-route-id="@item.Id"
+                                               class="btn btn-outline-primary btn-md action-btn"
+                                               data-bs-toggle="tooltip" title="Düzenle">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id"
+                                               class="btn btn-outline-danger btn-md action-btn"
+                                               data-bs-toggle="tooltip" title="Sil">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-layer-group fa-4x text-muted opacity-50"></i>
+                    </div>
+                    <h5 class="text-muted mb-2">Henüz alt kategori bulunmuyor</h5>
+                    <p class="text-muted mb-4">İlk alt kategorinizi oluşturmak için aşağıdaki butona tıklayın</p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>
+                        İlk Alt Kategoriyi Oluştur
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Tooltip'leri etkinleştir
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+
+        // Silme onayı
+        document.querySelectorAll('a[asp-action="Delete"]').forEach(function(deleteBtn) {
+            deleteBtn.addEventListener('click', function(e) {
+                if (!confirm('Bu alt kategoriyi silmek istediğinizden emin misiniz?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .table tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.03);
+        transform: translateY(-1px);
+        transition: all 0.2s ease;
+    }
+
+    /* İşlem butonları (Düzenle, Sil) için özel stiller */
+    .btn-group .action-btn { /* action-btn sınıfını hedefliyoruz */
+        padding: 0.75rem 1.25rem; /* Butonun iç boşluğunu artırarak boyutunu büyütüyoruz */
+        font-size: 1rem; /* Yazı tipi boyutunu ayarlıyoruz (ikon için de etkili) */
+        border-radius: 0.5rem; /* Kenarları daha yuvarlak yapıyoruz */
+        min-width: 40px; /* Butonun minimum genişliğini belirliyoruz */
+        display: inline-flex; /* İkonu ortalamak için flexbox kullanıyoruz */
+        align-items: center; /* İkonu dikeyde ortala */
+        justify-content: center; /* İkonu yatayda ortala */
+    }
+
+        .btn-group .action-btn .fas {
+            font-size: 1.1rem; /* İkonun boyutunu biraz daha büyütüyoruz */
+        }
+
+    .card {
+        border-radius: 12px;
+    }
+
+    .badge {
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+</style>

@@ -1,0 +1,190 @@
+﻿@model RestorantMenu.Models.Urun
+
+@{
+    ViewData["Title"] = "Ürün Detay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-action="Index" class="text-decoration-none">
+                    <i class="fas fa-utensils me-1"></i>Ürünler
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Detay: @Model.Ad</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="mb-1 text-dark fw-bold">
+                <i class="fas fa-info-circle text-info me-2"></i>
+                Ürün Detay
+            </h2>
+            <p class="text-muted mb-0">"@Model.Ad" ürününün detay bilgileri</p>
+        </div>
+    </div>
+
+    <!-- Main Detail Card -->
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-gradient-info text-white border-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-utensils me-2"></i>
+                        Ürün Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <!-- Ürün Bilgileri Özeti -->
+                        <div class="col-12 mb-4">
+                            <div class="alert alert-info border-0 bg-opacity-10">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-info-circle fa-2x text-info me-3"></i>
+                                    <div>
+                                        <h6 class="mb-1">Ürün Özeti</h6>
+                                        <p class="mb-0">
+                                            <strong>ID:</strong> @Model.Id |
+                                            <strong>Ürün Adı:</strong> @Model.Ad |
+                                            <strong>Alt Kategori:</strong> @(Model.AltKategori?.Ad ?? "Belirtilmemiş")
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ürün Resmi -->
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold text-dark">
+                                <i class="fas fa-image text-primary me-2"></i>
+                                Ürün Resmi
+                            </label>
+                            @if (!string.IsNullOrEmpty(Model.ResimYolu))
+                            {
+                                <div class="card border-success">
+                                    <div class="card-header bg-success bg-opacity-10 text-success">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            Ürün Görseli
+                                        </h6>
+                                    </div>
+                                    <div class="card-body text-center">
+                                        <img src="@Model.ResimYolu" alt="@Model.Ad"
+                                             class="img-fluid rounded shadow-sm"
+                                             style="max-height: 300px;">
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card border-2 border-dashed border-light bg-light">
+                                    <div class="card-body text-center py-4">
+                                        <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                                        <p class="text-muted mb-0">Ürün resmi bulunmuyor</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Ürün Bilgileri -->
+                        <div class="col-md-6 mb-4">
+                            <!-- Ürün Adı -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-tag text-warning me-2"></i>
+                                    Ürün Adı
+                                </label>
+                                <div class="form-control form-control-lg border-2 bg-light">
+                                    @Model.Ad
+                                </div>
+                            </div>
+
+                            <!-- Alt Kategori -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-folder text-info me-2"></i>
+                                    Alt Kategori
+                                </label>
+                                <div class="form-control form-control-lg border-2 bg-light">
+                                    @(Model.AltKategori?.Ad ?? "Belirtilmemiş")
+                                </div>
+                            </div>
+
+                            <!-- İçerik -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-align-left text-success me-2"></i>
+                                    Ürün İçeriği
+                                </label>
+                                <div class="form-control border-2 bg-light" style="min-height: 100px;">
+                                    @(Model.Icerik ?? "İçerik bilgisi bulunmuyor")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between">
+                                <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    Geri Dön
+                                </a>
+                                <div>
+                                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-lg px-4 me-2">
+                                        <i class="fas fa-trash me-2"></i>
+                                        Ürünü Sil
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-lg px-4">
+                                        <i class="fas fa-edit me-2"></i>
+                                        Düzenle
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ürün Bilgileri -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-light border-0">
+                    <h6 class="mb-0 text-dark">
+                        <i class="fas fa-chart-bar me-2 text-secondary"></i>
+                        Ürün İstatistikleri
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="border-end">
+                                <h5 class="text-primary mb-1">@Model.Id</h5>
+                                <p class="small text-muted mb-0">Ürün ID</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border-end">
+                                <h5 class="text-success mb-1">
+                                    @(Model.AltKategori?.Ad ?? "Yok")
+                                </h5>
+                                <p class="small text-muted mb-0">Alt Kategori</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 class="text-info mb-1">
+                                @(string.IsNullOrEmpty(Model.ResimYolu) ? "Yok" : "Mevcut")
+                            </h5>
+                            <p class="small text-muted mb-0">Ürün Resmi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

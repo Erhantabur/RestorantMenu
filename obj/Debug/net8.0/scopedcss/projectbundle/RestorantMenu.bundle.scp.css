@@ -1,0 +1,49 @@
+/* _content/RestorantMenu/Views/Shared/_Layout.cshtml.rz.scp.css */
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand[b-pketlv52yc] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-pketlv52yc] {
+  color: #0077cc;
+}
+
+.btn-primary[b-pketlv52yc] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active[b-pketlv52yc], .nav-pills .show > .nav-link[b-pketlv52yc] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top[b-pketlv52yc] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-pketlv52yc] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-pketlv52yc] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-pketlv52yc] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer[b-pketlv52yc] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}

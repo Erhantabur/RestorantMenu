@@ -1,0 +1,110 @@
+﻿@model RestorantMenu.Models.Kategori
+
+@{
+    ViewData["Title"] = "Yeni Kategori Ekle";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-plus-circle"></i> Yeni Kategori Ekle
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Ad" class="form-label">
+                                <i class="fas fa-tag"></i> Kategori Adı
+                            </label>
+                            <input asp-for="Ad" class="form-control" placeholder="Kategori adını giriniz..." />
+                            <span asp-validation-for="Ad" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ResimDosyasi" class="form-label">
+                                <i class="fas fa-image"></i> Kategori Resmi
+                            </label>
+                            <input type="file" name="ResimDosyasi" id="ResimDosyasi" class="form-control"
+                                   accept=".jpg,.jpeg,.png,.gif" />
+                            <div class="form-text">
+                                <i class="fas fa-info-circle"></i>
+                                Desteklenen formatlar: JPG, JPEG, PNG, GIF. Maksimum dosya boyutu: 2MB
+                            </div>
+                        </div>
+
+                        <!-- Resim Önizleme Alanı -->
+                        <div class="mb-3">
+                            <div id="imagePreview" class="d-none">
+                                <label class="form-label">Resim Önizleme:</label>
+                                <div class="border rounded p-2">
+                                    <img id="preview" src="#" alt="Önizleme" class="img-fluid" style="max-height: 200px;" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-save"></i> Kategori Ekle
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <a asp-action="Index" class="btn btn-secondary w-100">
+                                    <i class="fas fa-arrow-left"></i> Geri Dön
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Resim önizleme fonksiyonu
+        document.getElementById('ResimDosyasi').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('preview');
+            const previewContainer = document.getElementById('imagePreview');
+
+            if (file) {
+                // Dosya boyutu kontrolü (2MB)
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('Dosya boyutu 2MB\'ı geçemez!');
+                    this.value = '';
+                    previewContainer.classList.add('d-none');
+                    return;
+                }
+
+                // Dosya türü kontrolü
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Sadece JPG, JPEG, PNG ve GIF dosyaları kabul edilir!');
+                    this.value = '';
+                    previewContainer.classList.add('d-none');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    previewContainer.classList.remove('d-none');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.classList.add('d-none');
+            }
+        });
+    </script>
+}

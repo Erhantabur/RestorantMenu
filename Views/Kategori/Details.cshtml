@@ -1,0 +1,54 @@
+﻿@model RestorantMenu.Models.Kategori
+@{
+    ViewData["Title"] = "Kategori Detayları";
+}
+<div class="container mt-5 text-white">
+    <h2><i class="fas fa-info-circle me-2"></i>Kategori Detayları</h2>
+
+    <div class="card bg-dark text-white mt-4 shadow">
+        <div class="card-body">
+            <h4 class="card-title">@Model.Ad</h4>
+
+            <div class="mb-3">
+                <strong>Görsel:</strong><br />
+                @if (!string.IsNullOrEmpty(Model.ResimYolu))
+                {
+                    <img src="@Model.ResimYolu" alt="Kategori Görseli" class="img-fluid rounded border" style="max-height:250px;" />
+                }
+                else
+                {
+                    <span class="text-muted">Görsel mevcut değil.</span>
+                }
+            </div>
+
+            <div class="mt-3">
+                <strong>Alt Kategoriler:</strong>
+                @if (Model.AltKategoriler != null && Model.AltKategoriler.Any())
+                {
+                    <ul class="list-group list-group-flush bg-dark">
+                        @foreach (var alt in Model.AltKategoriler)
+                        {
+                            <li class="list-group-item bg-dark text-white border-secondary">@alt.Ad</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">Bu kategoriye bağlı alt kategori bulunmamaktadır.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary me-2">
+            <i class="fas fa-edit me-1"></i>Düzenle
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger me-2">
+            <i class="fas fa-trash-alt me-1"></i>Sil
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Geri Dön
+        </a>
+    </div>
+</div>

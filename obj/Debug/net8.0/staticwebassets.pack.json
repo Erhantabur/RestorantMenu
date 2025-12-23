@@ -1,0 +1,329 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\RestorantMenu.bundle.scp.css",
+      "PackagePath": "staticwebassets\\RestorantMenu.r56ol65d52.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\Kategoriler\\0063312c-5284-4ffa-8e47-bfa6185562e3.jpg",
+      "PackagePath": "staticwebassets\\images\\Kategoriler\\0063312c-5284-4ffa-8e47-bfa6185562e3.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\Kategoriler\\a448cbd0-e520-4204-ac95-99b21dd3fe34.jpg",
+      "PackagePath": "staticwebassets\\images\\Kategoriler\\a448cbd0-e520-4204-ac95-99b21dd3fe34.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\Kategoriler\\dcf9e4e6-ad2a-40ab-a132-2b2bbc1f1bdb.jpg",
+      "PackagePath": "staticwebassets\\images\\Kategoriler\\dcf9e4e6-ad2a-40ab-a132-2b2bbc1f1bdb.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\Kategoriler\\e6f2a1d4-b4c2-42c2-9bfe-a6564ba72f86.jpg",
+      "PackagePath": "staticwebassets\\images\\Kategoriler\\e6f2a1d4-b4c2-42c2-9bfe-a6564ba72f86.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\altkategoriler\\61d5e304-58f5-40eb-9063-a509c35df814.png",
+      "PackagePath": "staticwebassets\\images\\altkategoriler\\61d5e304-58f5-40eb-9063-a509c35df814.png"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\altkategoriler\\6e1b5118-a0df-4fe9-a1b7-7904ef281c0c.jpg",
+      "PackagePath": "staticwebassets\\images\\altkategoriler\\6e1b5118-a0df-4fe9-a1b7-7904ef281c0c.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\altkategoriler\\9a2aaaed-5244-476a-9f72-e1c030146e24.jpg",
+      "PackagePath": "staticwebassets\\images\\altkategoriler\\9a2aaaed-5244-476a-9f72-e1c030146e24.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\altkategoriler\\b3143b2e-9a32-4fbe-899e-f28a9d4d296b.jpg",
+      "PackagePath": "staticwebassets\\images\\altkategoriler\\b3143b2e-9a32-4fbe-899e-f28a9d4d296b.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\altkategoriler\\e1784918-3368-459f-aabb-6af437b6cb51.jpeg",
+      "PackagePath": "staticwebassets\\images\\altkategoriler\\e1784918-3368-459f-aabb-6af437b6cb51.jpeg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\images\\altkategoriler\\f2fe3204-f4f0-468f-bd87-0d5cd8dbc187.jpg",
+      "PackagePath": "staticwebassets\\images\\altkategoriler\\f2fe3204-f4f0-468f-bd87-0d5cd8dbc187.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\uploads\\321d31c2-af12-40a5-9234-48eba83519a6.jpg",
+      "PackagePath": "staticwebassets\\uploads\\321d31c2-af12-40a5-9234-48eba83519a6.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\uploads\\7c87bada-2aac-4340-a81c-9634c176f2d6.jpg",
+      "PackagePath": "staticwebassets\\uploads\\7c87bada-2aac-4340-a81c-9634c176f2d6.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\uploads\\ab5c94be-8901-4bd8-a972-8d94242878c0.jpg",
+      "PackagePath": "staticwebassets\\uploads\\ab5c94be-8901-4bd8-a972-8d94242878c0.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\uploads\\d73c2825-1e87-400b-bfaa-d5e6c223b7be.jpg",
+      "PackagePath": "staticwebassets\\uploads\\d73c2825-1e87-400b-bfaa-d5e6c223b7be.jpg"
+    },
+    {
+      "Id": "C:\\Users\\erhan\\source\\repos\\RestorantMenu\\RestorantMenu\\wwwroot\\uploads\\d955b23c-3ddb-43ec-ae7a-fd549a8a9ace.png",
+      "PackagePath": "staticwebassets\\uploads\\d955b23c-3ddb-43ec-ae7a-fd549a8a9ace.png"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.RestorantMenu.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.RestorantMenu.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.RestorantMenu.props",
+      "PackagePath": "build\\RestorantMenu.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.RestorantMenu.props",
+      "PackagePath": "buildMultiTargeting\\RestorantMenu.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.RestorantMenu.props",
+      "PackagePath": "buildTransitive\\RestorantMenu.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

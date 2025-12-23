@@ -1,0 +1,288 @@
+﻿@model IEnumerable<RestorantMenu.Models.Kategori>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1 text-dark fw-bold">
+                        <i class="fas fa-list-alt text-primary me-2"></i>
+                        Kategoriler
+                    </h2>
+                    <p class="text-muted mb-0">Menü kategorilerini yönetin</p>
+                </div>
+                <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="fas fa-plus me-2"></i>
+                    Yeni Kategori
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert mesajları -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert">
+                    <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i> @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 bg-gradient-primary text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">@Model.Count()</h3>
+                            <p class="mb-0 opacity-75">Toplam Kategori</p>
+                        </div>
+                        <i class="fas fa-list-alt fa-2x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 bg-gradient-success text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">@(Model.Sum(k => k.AltKategoriler?.Count() ?? 0))</h3>
+                            <p class="mb-0 opacity-75">Toplam Alt Kategori</p>
+                        </div>
+                        <i class="fas fa-layer-group fa-2x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom-0 py-3">
+            <h5 class="mb-0 text-dark">
+                <i class="fas fa-grid-3x3 me-2 text-primary"></i>
+                Kategori Listesi
+            </h5>
+        </div>
+        <div class="card-body p-4">
+            @if (Model.Any())
+            {
+                <div class="row g-4">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 border-0 shadow-sm kategori-card">
+                                <div class="position-relative">
+                                    @if (!string.IsNullOrEmpty(item.ResimYolu))
+                                    {
+                                        <img src="@item.ResimYolu" class="card-img-top" alt="@item.Ad" style="height: 200px; object-fit: cover;">
+                                    }
+                                    else
+                                    {
+                                        <div class="card-img-top d-flex align-items-center justify-content-center bg-gradient-light" style="height: 200px;">
+                                            <i class="fas fa-image fa-3x text-muted opacity-50"></i>
+                                        </div>
+                                    }
+
+                                    @if (item.AltKategoriler != null && item.AltKategoriler.Any())
+                                    {
+                                        <div class="position-absolute top-0 end-0 m-3">
+                                            <span class="badge bg-primary bg-opacity-90 rounded-pill px-3 py-2">
+                                                <i class="fas fa-tags me-1"></i>
+                                                @item.AltKategoriler.Count() Alt Kategori
+                                            </span>
+                                        </div>
+                                    }
+                                </div>
+
+                                <div class="card-body d-flex flex-column">
+                                    <div class="flex-grow-1">
+                                        <h5 class="card-title text-dark fw-bold mb-2">@Html.DisplayFor(modelItem => item.Ad)</h5>
+                                        <p class="text-muted small mb-0">ID: @item.Id</p>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <div class="btn-group w-100" role="group">
+                                            <a asp-action="Details" asp-route-id="@item.Id"
+                                               class="btn btn-outline-info action-btn"
+                                               data-bs-toggle="tooltip" title="Detayları Görüntüle">
+                                                <i class="fas fa-info-circle"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id"
+                                               class="btn btn-outline-primary action-btn"
+                                               data-bs-toggle="tooltip" title="Düzenle">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id"
+                                               class="btn btn-outline-danger action-btn delete-btn"
+                                               data-bs-toggle="tooltip" title="Sil">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-folder-open fa-4x text-muted opacity-50"></i>
+                    </div>
+                    <h5 class="text-muted mb-2">Henüz kategori bulunmuyor</h5>
+                    <p class="text-muted mb-4">İlk kategorinizi oluşturmak için aşağıdaki butona tıklayın</p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>
+                        İlk Kategoriyi Oluştur
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Tooltip'leri etkinleştir
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+
+        // Alert'leri otomatik kapatma
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+
+        // Silme onayı
+        document.querySelectorAll('.delete-btn').forEach(function(deleteBtn) {
+            deleteBtn.addEventListener('click', function(e) {
+                if (!confirm('Bu kategoriyi silmek istediğinizden emin misiniz?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+    }
+
+    .bg-gradient-light {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .kategori-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        .kategori-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .kategori-card .card-img-top {
+            transition: all 0.3s ease;
+            border-radius: 0;
+        }
+
+        .kategori-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+    /* İşlem butonları için özel stiller */
+    .btn-group .action-btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        min-width: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+        .btn-group .action-btn:first-child {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .btn-group .action-btn:last-child {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .btn-group .action-btn:not(:first-child):not(:last-child) {
+            border-radius: 0;
+        }
+
+        .btn-group .action-btn .fas {
+            font-size: 1.1rem;
+        }
+
+        .btn-group .action-btn:hover {
+            transform: translateY(-1px);
+        }
+
+    .card {
+        border-radius: 12px;
+    }
+
+    .badge {
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .alert {
+        border-radius: 12px;
+    }
+
+    /* Responsive düzenlemeler */
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .btn-group .action-btn {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .kategori-card:hover {
+            transform: none;
+        }
+    }
+</style>

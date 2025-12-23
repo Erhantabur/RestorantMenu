@@ -1,0 +1,209 @@
+﻿@model RestorantMenu.Models.AltKategori
+
+@{
+    ViewData["Title"] = "Alt Kategori Düzenle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-action="Index" class="text-decoration-none">
+                    <i class="fas fa-layer-group me-1"></i>Alt Kategoriler
+                </a>
+            </li>
+            <li class="breadcrumb-item active">Düzenle: @Model.Ad</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="mb-1 text-dark fw-bold">
+                <i class="fas fa-edit text-warning me-2"></i>
+                Alt Kategori Düzenle
+            </h2>
+            <p class="text-muted mb-0">"@Model.Ad" alt kategorisini düzenleyin</p>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-gradient-warning text-white border-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-edit me-2"></i>
+                        Alt Kategori Bilgilerini Güncelle
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data" id="editForm">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.Id)
+
+                        <div class="row">
+                            <!-- Mevcut Bilgiler Özeti -->
+                            <div class="col-12 mb-4">
+                                <div class="alert alert-info border-0 bg-opacity-10">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-info-circle fa-2x text-info me-3"></i>
+                                        <div>
+                                            <h6 class="mb-1">Düzenlenen Alt Kategori</h6>
+                                            <p class="mb-0">
+                                                <strong>ID:</strong> @Model.Id |
+                                                <strong>Mevcut Ad:</strong> @Model.Ad |
+                                                <strong>Ana Kategori:</strong> @(((SelectList)ViewBag.KategoriList)?.FirstOrDefault(k => k.Value == Model.KategoriId.ToString())?.Text ?? "Bilinmiyor")
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alt Kategori Adı -->
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="Ad" class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-tag text-primary me-2"></i>
+                                    Alt Kategori Adı *
+                                </label>
+                                <input asp-for="Ad"
+                                       class="form-control form-control-lg border-2"
+                                       placeholder="Örn: Sıcak İçecekler"
+                                       required>
+                                <span asp-validation-for="Ad" class="text-danger small"></span>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Alt kategori için açıklayıcı bir isim girin
+                                </div>
+                            </div>
+
+                            <!-- Ana Kategori Seçimi -->
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="KategoriId" class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-folder text-warning me-2"></i>
+                                    Ana Kategori *
+                                </label>
+                                <select asp-for="KategoriId"
+                                        asp-items="ViewBag.KategoriList"
+                                        class="form-select form-select-lg border-2"
+                                        required>
+                                    <option value="">-- Ana Kategori Seçin --</option>
+                                </select>
+                                <span asp-validation-for="KategoriId" class="text-danger small"></span>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Bu alt kategorinin bağlı olacağı ana kategoriyi seçin
+                                </div>
+                            </div>
+
+                            <!-- Mevcut Resim ve Yeni Resim Upload -->
+                            <div class="col-12 mb-4">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="fas fa-image text-info me-2"></i>
+                                    Kategori Resmi
+                                </label>
+
+                                <!-- Mevcut Resim -->
+                                @if (!string.IsNullOrEmpty(Model.ResimYolu))
+                                {
+                                    <div class="mb-3">
+                                        <div class="card border-success">
+                                            <div class="card-header bg-success bg-opacity-10 text-success">
+                                                <h6 class="mb-0">
+                                                    <i class="fas fa-check-circle me-2"></i>
+                                                    Mevcut Resim
+                                                </h6>
+                                            </div>
+                                            <div class="card-body text-center">
+                                                <img src="@Model.ResimYolu" alt="@Model.Ad"
+                                                     class="img-fluid rounded shadow-sm mb-2"
+                                                     style="max-height: 150px;">
+                                                <p class="small text-muted mb-0">Yeni resim seçerseniz bu resim değiştirilecektir</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                                <!-- Yeni Resim Upload -->
+                                <div class="card border-2 border-dashed border-light bg-light">
+                                    <div class="card-body text-center py-4">
+                                        <div id="imagePreview" class="mb-3" style="display: none;">
+                                            <img id="previewImg" src="#" alt="Önizleme" class="img-fluid rounded shadow-sm" style="max-height: 200px;">
+                                        </div>
+                                        <div id="uploadPlaceholder">
+                                            <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                            <p class="text-muted mb-2">
+                                                @if (string.IsNullOrEmpty(Model.ResimYolu))
+                                                {
+                                                    <span>Resim seçmek için tıklayın veya sürükleyip bırakın</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>Resmi değiştirmek için yeni resim seçin</span>
+                                                }
+                                            </p>
+                                            <p class="small text-muted">PNG, JPG, GIF - Maksimum 5MB</p>
+                                        </div>
+                                        <input type="file"
+                                               name="ResimDosyasi"
+                                               id="resimInput"
+                                               class="form-control d-none"
+                                               accept="image/*">
+                                        <input asp-for="ResimYolu" type="hidden">
+                                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('resimInput').click()">
+                                            <i class="fas fa-upload me-2"></i>
+                                            @if (string.IsNullOrEmpty(Model.ResimYolu))
+                                            {
+                                                <span>Resim Seç</span>
+                                            }
+                                            else
+                                            {
+                                                <span>Resmi Değiştir</span>
+                                            }
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Buttons -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                                        <i class="fas fa-arrow-left me-2"></i>
+                                        Geri Dön
+                                    </a>
+                                    <div>
+                                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-lg px-4 me-2">
+                                            <i class="fas fa-trash me-2"></i>
+                                            Sil
+                                        </a>
+                                        <button type="submit" class="btn btn-warning btn-lg px-4" id="submitBtn">
+                                            <i class="fas fa-save me-2"></i>
+                                            Değişiklikleri Kaydet
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Değişiklik Geçmişi -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-light border-0">
+                    <h6 class="mb-0 text-dark">
+                        <i class="fas fa-history me-2 text-secondary"></i>
+                        Güncelleme Bilgileri
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="border-end">
+                                <h5 class="text-primary mb-1">@Model.Id</h5>
+                                <p class="small text-muted mb-0">Alt
